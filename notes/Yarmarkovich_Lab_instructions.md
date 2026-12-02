@@ -82,7 +82,7 @@ One thing you may notice is here I set `sample` as `sample1`, that's because eve
 
 For this step, please set `--cpus-per-task=3` and `--time=1-00:00:00` and `--mem=150Gb`.
 
-After this step, You should have two folders generated under your `result` folder.
+After this step, You should have a few folders generated under your `result` folder correspoinding to the number of total samples.
 
 ## Step 3: Modify json file and run NeoVerse.py 
 
