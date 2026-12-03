@@ -146,7 +146,7 @@ Hard part is to modify the `json` file, please locate `maxquant` and `tunable_pa
         "rna_sample1":"immuno_sample1",
         "rna_sample2":"immuno_sample2"
     },
-    "peptide_fdr":0.01,
+    "peptide_fdr":1, # if you aim to just run maxquant, then use whichever fdr you prefer, but normally we run rescore later so we need whole list
     "hla_class":1,
     "dia_dir":null,
     "tmt_info":null,
@@ -230,11 +230,13 @@ You may now go to [Visualization section](#step-5-visualization).
 
 You need (1) configure maxquant, (2) run maxquant, (3) generate mzml file, (4) optionally run rescore to boost the identification, (5) run post_maxquant to get summary, let's talk about them one by one.
 
+### Step 4.2.1: Configure MaxQuant
+
 ```bash
 /gpfs/data/yarmarkovichlab/softwares/NeoVerse/configure_maxquant.py --config template.json 
 ```
 
-And your json shall look like as below for configuring maxquant:
+And your json shall look like as below for configuring maxquant, you should have `mqpar.xml` within each immunopeptidome sample folder alongside the raw files.
 
 ```json
     "outdir":"/path/to/result/immunoverse_result",
@@ -254,18 +256,20 @@ And your json shall look like as below for configuring maxquant:
     "tmt_info":null,
 ```
 
+### Step 4.2.2: Run MaxQuant
 ```bash
-# 2 days, 20 cores
+# 1-2 days, 20 cores
 /gpfs/data/yarmarkovichlab/softwares/NeoVerse/run_maxquant.sh template.json
 ```
 
 And your json shall look like as below for running maxquant, one mqpar.xml a time
 
 ```json
-    "current_maxquant_run_mqpar":"/path/to/mqpar.xml",
+    "current_maxquant_run_mqpar":"/path/immunopeptidome_dir/immuno_sample1/mqpar.xml",
 ```
 
-Then you need to generate the mzml from the raw file:
+### Step 4.2.3: Generate mzml
+Then you need to generate the mzml from the raw fils:
 
 ```bash
 module load singularity/3.1
@@ -278,8 +282,8 @@ And your json shall look like as below for generating mzml:
 ```json
     "raw_dir":"/path/to/immunopeptidome_raw_data",
     "mzml_dir":"/path/toimmunopeptidome_raw_data/mzml_dir",
-    "technology_setup":"bruker",
-    "bruker_format":"hdf",
+    "technology_setup":"bruker", # just use bruker or orbitrap, no need for these detailed technology such as orbitrap_simple
+    "bruker_format":"hdf", # if no bruker, then baiscally not used, you can set to na
     "cores":20,
 
     "cancer":"cancer_alias",
@@ -291,6 +295,7 @@ And your json shall look like as below for generating mzml:
     "draw_psm":true
 ```
 
+### Step 4.2.4: Run Rescore
 To optionally run rescore:
 
 ```bash
@@ -308,6 +313,7 @@ With json as:
     "rederive_samples":["rna_sample1","rna_sample2"],
 ```
 
+### Step 4.2.5: Run post_maxquant
 Finally, to run post_maxquant:
 
 ```bash
@@ -322,8 +328,8 @@ And your json looks like this, refer to tesorai section for some detailed explan
         "rna_type_sample1":"immuno_sample1",
         "rna_type_sample2":"immuno_sample2"
     },
-    "overwrite_hla_dic":null, # see scenario 1 above
-    "overwrite_hla_nested":false, # see scenario 2 above
+    "overwrite_hla_dic":null, # see scenario 1 above in tesorai section 
+    "overwrite_hla_nested":false, # see scenario 2 above in tesorai section
     "overwrite_additional_hla":false, # you can set to true and then additional_hla will be used instead
     "additional_hla":[], # use format like this HLA-A01:01
     "cores":20,
