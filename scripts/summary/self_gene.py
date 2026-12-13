@@ -345,6 +345,7 @@ de_df = pd.concat(de_list,axis=1,join='outer')
 de_df.columns = cancers
 s = de_df.min(axis=1)
 ensg2adjp = pd.Series(data=[True if i < 1e-5 else False for i in s],index=s.index)
+ensg2adjp_actual = s
 
 # membrane protein coverage
 mem = pd.read_csv('my_filter_membrane.txt',sep='\t')
@@ -470,6 +471,7 @@ for item in df.index:
 ori_array = [tuple(df.index.tolist()),
              tuple([ensg2symbol[item] for item in df.index]),
              tuple([ensg2adjp[item] for item in df.index]),
+             tuple([ensg2adjp_actual[item] for item in df.index]),
              tuple(cond_col)]
 mi = pd.MultiIndex.from_arrays(arrays=ori_array,sortorder=0)
 df.index = mi
@@ -542,6 +544,7 @@ ori_array = [tuple(df.index.tolist()),
              tuple([True if item in membrane_ensg else False for item in df.index]),
              tuple([ensg2dep[item] for item in df.index]),
              tuple([ensg2adjp[item] for item in df.index]),
+             tuple([ensg2adjp_actual[item] for item in df.index]),
              tuple([s_map.get(item,None) for item in df.index])]
 mi = pd.MultiIndex.from_arrays(arrays=ori_array,sortorder=0)
 df.index = mi
@@ -613,6 +616,7 @@ ori_array = [tuple(df.index.tolist()),
              tuple([True if item in membrane_ensg else False for item in df.index]),
              tuple([ensg2dep.get(item,None) for item in df.index]),
              tuple([ensg2adjp.get(item,None) for item in df.index]),
+             tuple([ensg2adjp_actual.get(item,None) for item in df.index]),
              tuple([s_map.get(item,None) for item in df.index])]
 mi = pd.MultiIndex.from_arrays(arrays=ori_array,sortorder=0)
 df.index = mi
