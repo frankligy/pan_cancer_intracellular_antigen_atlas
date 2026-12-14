@@ -119,7 +119,6 @@ root_atlas_dir = '/gpfs/data/yarmarkovichlab/Frank/pan_cancer/atlas'
 run kraken2
 '''
 
-
 '''
 Go to NCBI assembly to download the species reference assembly, including
 genome fasta *
@@ -181,6 +180,11 @@ protein fasta (didn't use because does not have genomic mapping location)
 
 '''run tesorai'''
 
+# # wcp results
+# wcp = pd.read_csv('full_ov_wcp_quantified_protein_fdr.tsv',sep='\t')
+# wcp = wcp.loc[(wcp['protein_group_id'].str.contains('NIACI')) & (~wcp['protein_group_id'].str.contains('ENSG')) & (~wcp['protein_group_id'].str.contains('DECOY')),:]
+# wcp.to_csv('wcp_198_niaci_proteins.txt',sep='\t',index=None)
+
 # add peptide ov peptide part from tesorai when drawing circos plot later
 result = pd.read_csv('tesorai_peptide_fdr_OV_ncbi_pathogen.tsv',sep='\t')
 cond = []
@@ -205,14 +209,12 @@ for item in result['possible_protein_ids']:
 
 result = result.loc[cond,:]
 result.to_csv('tesorai_alignment_validation_n_circulans_hit.txt',sep='\t',index=None)
-result = result.loc[~result['possible_protein_ids'].str.contains(';;'),:]
 proteins = []
 for item1,item2 in zip(result['clean_sequence'],result['possible_protein_ids']):
     for source in item2.split(';;'):
         proteins.append(source)
 print(len(set(result['clean_sequence'])))
 print(len(set(proteins)))
-sys.exit('stop')
 
 col1_p = []
 col2_p = []
@@ -231,10 +233,14 @@ with open('GCA_013267435.1/GCA_013267435.1_ASM1326743v1_genomic.fna','r') as in_
         genome_dict[title] = seq
 ref = genome_dict['CP053989.1 Niallia circulans strain FDAARGOS_783 chromosome, complete genome']
 
+# sample_dict = {
+#     'OV':['TCGA-10-0931-01A','TCGA-23-1021-01B','TCGA-13-0899-01A'],
+#     'ESCA':['TCGA-Q9-A6FW-01A','TCGA-IG-A4QS-01A','TCGA-LN-A49R-01A'],
+#     'STAD':['TCGA-BR-A4QM-01A','TCGA-HU-A4GC-01A','TCGA-CG-5721-01A']
+# }
+
 sample_dict = {
-    'OV':['TCGA-10-0931-01A','TCGA-23-1021-01B','TCGA-13-0899-01A'],
-    'ESCA':['TCGA-Q9-A6FW-01A','TCGA-IG-A4QS-01A','TCGA-LN-A49R-01A'],
-    'STAD':['TCGA-BR-A4QM-01A','TCGA-HU-A4GC-01A','TCGA-CG-5721-01A']
+    'OV':['TCGA-10-0931-01A','TCGA-23-1021-01B','TCGA-13-0899-01A']
 }
 
 # sample_all_true_seqs = {}
@@ -260,7 +266,6 @@ sample_dict = {
 
 
 # Jonas asked to get some uniquely mapped cds sequence, also answered the number of reads uniquely mapped to genome
-
 with open('circulans_sample_all_true_seq.p','rb') as f:
     sample_all_true_seqs = pickle.load(f)
 
@@ -269,17 +274,21 @@ with open('GCA_013267435.1/cds_from_genomic.fna','r') as in_handle:
     for title,seq in SimpleFastaParser(in_handle):
         cds_dict[title] = seq
 
-with open('aligned_seq_to_ref_genome_and_cds.fasta','w') as f:
-    for i,item in tqdm(enumerate(sample_all_true_seqs['OV'])):
-        for cds_title,cds_seq in cds_dict.items():
-            if item in cds_seq:
-                f.write('>seq{}|{}|{}\n{}\n'.format(i+1,cds_title,'++',item))
-            elif str(Seq(item).reverse_complement()) in cds_seq:
-                f.write('>seq{}|{}|{}\n{}\n'.format(i+1,cds_title,'+-',item))
+# data = []
+# for k,vs in sample_all_true_seqs['OV'].items():
+#     for item in tqdm(vs):
+#         for cds_title,cds_seq in cds_dict.items():
+#             if item in cds_seq:
+#                 data.append(('{}|{}'.format(cds_title,'++'),item))
+#             elif str(Seq(item).reverse_complement()) in cds_seq:
+#                 data.append(('{}|{}'.format(cds_title,'+-'),item))
+# tmp = pd.DataFrame.from_records(data,columns=['cds','seq'])
+# tmp['dup'] = tmp.duplicated()
+# tmp.to_csv('aligned_rna_to_cds.txt',sep='\t',index=None)
 
 
 
-# start to draw actual circos plot, modidy for ov only or rna only
+# start to draw actual circos plot
 df = pd.read_csv('GCA_013267435.1/genomic.gtf',sep='\t',skiprows=5,header=None)
 df.columns = ['chrom','source','feature','start','end','score','strand','phase','attribute']
 df_cds = df.loc[(df['attribute'].str.contains('16S ribosomal RNA')) & (df['feature']=='transcript'),:]
@@ -288,9 +297,6 @@ col2 = []
 for start,end in zip(df_cds['start'],df_cds['end']):
     col1.append(int(start)-1)
     col2.append(int(end)-int(start)+1)
-
-sample_all_true_seqs.pop('ESCA')
-sample_all_true_seqs.pop('STAD')
 
 Garc = pycircos.Garc
 Gcircle = pycircos.Gcircle
@@ -301,17 +307,16 @@ circle.add_garc(arc)
 circle.set_garcs(-90,245)
 circle.tickplot('n_circulans',raxis_range=(985,1000),tickinterval=100000,ticklabels=None)
 circle.barplot('n_circulans',data=[1]*len(col1),positions=col1,width=col2,raxis_range=(935,985),facecolor='blue')
-for i,(k,v) in enumerate(sample_all_true_seqs.items()):
+for i,(k,v) in enumerate(sample_all_true_seqs['OV'].items()):
     pos = {}
     for item in v:
         i_ = ref.find(item)
         pos.setdefault(i_,0)
         pos[i_] += 1
     vmin,vmax = min(list(pos.values())),max(list(pos.values()))
-    circle.barplot('n_circulans',data=list(pos.values()),positions=list(pos.keys()),width=75,rlim=[vmin-0.05,vmax+0.05],raxis_range=[935-80*(i+1),935-80*i],facecolor='black',spine=True)
+    circle.barplot('n_circulans',data=list(pos.values()),positions=list(pos.keys()),width=175,rlim=[vmin-0.05,vmax+0.05],raxis_range=[935-80,935],facecolor='black',spine=True)
 
 circle.barplot('n_circulans',data=[1]*len(col1_p),positions=col1_p,width=col2_p,rlim=[-0.05,1.05],raxis_range=[775,855],facecolor='red',spine=True)
-
 circle.save('n_circulans_plot_ov')
 
         
