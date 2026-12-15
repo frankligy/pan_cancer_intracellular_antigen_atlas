@@ -12,6 +12,7 @@ from ast import literal_eval
 from tqdm import tqdm
 import math
 import itertools
+import anndata as ad
 
 mpl.rcParams['pdf.fonttype'] = 42
 mpl.rcParams['ps.fonttype'] = 42
@@ -273,6 +274,14 @@ def get_ts_fusion(atlas_dir):
         df = pd.read_csv(os.path.join(atlas_dir,'fusion_rec.txt'),sep='\t',index_col=0)
 
     return df
+
+
+# generate 17384 GTEx
+adata = ad.read_h5ad('/gpfs/data/yarmarkovichlab/chordoma/NeoVerse_analysis/gtex_gene_all.h5ad')
+valid_samples = adata.var_names
+meta = pd.read_csv('/gpfs/data/yarmarkovichlab/chordoma/NeoVerse_analysis/meta.txt',sep='\t',index_col=0)
+meta.loc[valid_samples,['SMTS','SMTSD']].to_csv('gtex_for_table.txt',sep='\t')
+sys.exit('stop')
 
 
 # help with membrane protein filter
