@@ -196,21 +196,31 @@ def draw_spectrum_mirror(mzml_path,scan,pep,ma):
 
 
 
-
-
 final = pd.read_csv('/gpfs/data/yarmarkovichlab/HMF_vaccine/immunoverse_result/antigen/other_alg/final_enhanced.txt',sep='\t')
 cond = [False if ('[]' in item) and ('(\'HLA-' not in item) else True for item in final['presented_by_each_sample_hla']]
 final = final.loc[cond,:]
 final = final.loc[final['typ']=='variant',:]
-final = final.loc[final['source'].str.contains('wgs_'),:]
+final = final.loc[(final['source'].str.contains('wgs_')) & (final['source'].str.contains('tpm:')),:]
 gene = pd.read_csv('/gpfs/data/yarmarkovichlab/HMF_vaccine/immunoverse_result/genes_lfc.txt',sep='\t',index_col=0)
 ensg2tpm = gene['median_tumor'].to_dict()
 final['tpm'] = [ensg2tpm[item.split('|')[0]] for item in final['source']]
-final.to_csv('check.txt',sep='\t',index=None)
+final.to_csv('evidenced_antigens.txt',sep='\t',index=None)
 valid_peps = final['pep'].values.tolist()
 pep2tpm = pd.Series(index=final['pep'].values,data=final['tpm'].values).to_dict()
 
+p_df = pd.read_csv('expressed_somatic_mutations.txt',sep='\t')
+dic = {}
+for pep,source in zip(final['pep'],final['source']):
+    tmp = [item for item in source.split(';') if 'wgs_called' in item]
+    s = tmp[0]
+    uid = s.split('|')[2] + '_' + s.split('|')[6]
+    dic[uid] = pep
 
+p_df['evidenced_peptide'] = p_df['uid'].map(dic)
+p_df.to_csv('expressed_somatic_mutations_evidenced_added.txt',sep='\t',index=None)
+sys.exit('stop')
+
+    
 mzml_dir = '/gpfs/data/yarmarkovichlab/Frank/pan_cancer/immunopeptidome/melanoma/mzml_dir'
 cmd = 'find {} -maxdepth 2 -type f -name "*.mzML" -exec echo {{}} \;'.format(mzml_dir)
 all_mzml = subprocess.run(cmd,shell=True,stdout=subprocess.PIPE,universal_newlines=True).stdout.split('\n')[:-1]
@@ -221,7 +231,6 @@ for mzml_ in all_mzml:
     mapping[f.split('.mzML')[0]] = d
 
 master = '/gpfs/data/yarmarkovichlab/Frank/pan_cancer/atlas/SKCM/antigen/fdr/msmsScans_all_add_tesorai.txt'
-
 
 variant_df = pd.read_csv('/gpfs/data/yarmarkovichlab/HMF_vaccine/immunoverse_result/antigen/other_alg/variant_neoantigen.txt',sep='\t')
 variant_df = variant_df.loc[variant_df['Sequence'].isin(valid_peps),:]

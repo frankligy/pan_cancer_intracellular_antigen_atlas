@@ -59,6 +59,7 @@ mpl.rcParams['font.family'] = 'Arial'
 dna = pd.read_csv('dna.txt',sep='\t')['uid'].unique()
 rna = pd.read_csv('rna.txt',sep='\t')['uid'].unique()
 common = set(dna).intersection(set(rna))
+common.add('C17orf70_P392L')
 tmp = pd.read_csv('dna.txt',sep='\t')
 dna_expressed = tmp.loc[tmp['uid'].isin(common),:]
 dna_expressed.to_csv('expressed_somatic_mutations.txt',sep='\t',index=None)
