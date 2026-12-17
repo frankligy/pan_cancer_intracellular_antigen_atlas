@@ -1,7 +1,7 @@
 # Instructions on released molecular catalogue
 
 We also released the normal controls we used in the study [here](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/normal/). Due to the massive space
-for all GTEx sample (running on all sample for one modality can take months and also the storage charge is not always amenable for an academic lab), a normal practice is to randomly subsample equal amount of samples from each histology/tissue as a representative cohort. 
+for all GTEx sample (running on all sample for one modality can take months and also the storage charge is not always amenable for an academic lab), a normal practice is to randomly subsample equal amount of samples from each histology/tissue as a representative cohort. **Note: You may hit "page not found" or something similar when clicking the link, NYU Langone has a limited number of calls external users can make in a period of time, when that limit hits, it needs 15 mins to reset, so please check back in a bit.**
 
 ## Gene
 

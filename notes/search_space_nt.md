@@ -1,7 +1,7 @@
 # Instructions on released search space (nucleotide and genome mapping)
 
 Along with released peptide fasta for searching immunopeptiomic data, it would be helpful to know where these peptide fragments come from, where are they located in
-genome. Although it is possible to perform BLAT to get possible mapping directly from peptide to genomic region, it does not always return a hit and even when it works, the BLAT may return partial mapping or incorrect mapping. In light of that, we release mapping tables connecting each peptide fragment to its coding sequence (cDNA) and the genomic regions where it gets generated to facilitate downstream analysis.
+genome. Although it is possible to perform BLAT to get possible mapping directly from peptide to genomic region, it does not always return a hit and even when it works, the BLAT may return partial mapping or incorrect mapping. In light of that, we release mapping tables connecting each peptide fragment to its coding sequence (cDNA) and the genomic regions where it gets generated to facilitate downstream analysis. **Note: You may hit "page not found" or something similar when clicking the link, NYU Langone has a limited number of calls external users can make in a period of time, when that limit hits, it needs 15 mins to reset, so please check back in a bit.**
 
 It is released [here](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/search_space_nt/), in each cancer, we have:
 

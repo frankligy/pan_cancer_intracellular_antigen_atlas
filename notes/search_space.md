@@ -3,7 +3,7 @@
 We released the search space for 37 cancers [here](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/search_space_tesorai/). The 
 intended usage is when the users have in-house immunopeptidome data, such as pancreatic cancer without
 matched RNA or genomics data, the `PAAD` search space can be readily
-used for immunopeptidome search to find more non-canonical tumor specific antigens
+used for immunopeptidome search to find more non-canonical tumor specific antigens **Note: You may hit "page not found" or something similar when clicking the link, NYU Langone has a limited number of calls external users can make in a period of time, when that limit hits, it needs 15 mins to reset, so please check back in a bit.**
 
 In each folder, fasta files generally include:
 

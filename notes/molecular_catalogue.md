@@ -1,6 +1,6 @@
 # Instructions on released molecular catalogue
 
-We released the whole molecular catalogues for 37 cancers [here](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/molecular_catalogue/), including all the modalities investigated in our study, including statistics on both sample and cohort level. We explain those files as below.
+We released the whole molecular catalogues for 37 cancers [here](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/molecular_catalogue/), including all the modalities investigated in our study, including statistics on both sample and cohort level. We explain those files as below. **Note: You may hit "page not found" or something similar when clicking the link, NYU Langone has a limited number of calls external users can make in a period of time, when that limit hits, it needs 15 mins to reset, so please check back in a bit.**
 
 ## Gene
 

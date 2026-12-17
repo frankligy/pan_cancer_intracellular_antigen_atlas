@@ -1,6 +1,6 @@
 # Instructions on released raw MS results
 
-We released the [raw MS results (directly from searching algorithms)](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/raw_MS_result/) to the community to enable reanalysis. Since diverse analytical procedures are often employed, including but not limited to FDR stringency, FDR calculation methods, etc, and their performances are often situation-dependent, we believe releasing the raw results would be the most proper and trasparent way to advance the field.
+We released the [raw MS results (directly from searching algorithms)](https://genome.med.nyu.edu/public/yarmarkovichlab/ImmunoVerse/raw_MS_result/) to the community to enable reanalysis. Since diverse analytical procedures are often employed, including but not limited to FDR stringency, FDR calculation methods, etc, and their performances are often situation-dependent, we believe releasing the raw results would be the most proper and trasparent way to advance the field. **Note: You may hit "page not found" or something similar when clicking the link, NYU Langone has a limited number of calls external users can make in a period of time, when that limit hits, it needs 15 mins to reset, so please check back in a bit.**
 
 Specially, since we employed three procedures, namely `maxquant`, `MS2rescore` and `tesorai`, we explained the directory structure as below.
 
